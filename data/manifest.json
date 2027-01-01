@@ -68,17 +68,17 @@
   },
   "files": {
     "prices_core.csv": {
-      "sha256": "4a2e4c586df652699a3a373739ced394c690e967369d63a87c74c5b2c003fcb8",
+      "sha256": "a8a3977f2d7c4c360f52d0ac9b01571aa5193e0bb74227e7249eab88c5345844",
       "rows": 4963,
       "bytes": 1170168
     },
     "context.csv": {
-      "sha256": "11aa3f8af4c603322f0efaf22b3a83d4d664f0e268f5e5426bbab2a80107b32d",
+      "sha256": "df2ec22505802860b4777a7f41b2333593b6e7552f62aff16cbaeef7cff70c16",
       "rows": 4963,
       "bytes": 153810
     },
     "prices_optional.csv": {
-      "sha256": "424d2c7c8ec99599d1646abd80109c26def7da58d196c467f113713356c05aa3",
+      "sha256": "4b9054948fddac1696c2ce305884ef62e0e164e258d407160d58c41bd12c3d91",
       "rows": 4963,
       "bytes": 99804
     }

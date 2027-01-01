@@ -1,0 +1,4 @@
+# Preserve exact LF bytes on CSV datasets so SHA-256 manifest matches on Windows, macOS, and Linux
+data/*.csv text eol=lf
+*.sh text eol=lf
+Dockerfile text eol=lf
