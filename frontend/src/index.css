@@ -1,0 +1,404 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Optional Airy Gallery Light Mode */
+:root {
+  --bg-page: #f5f5f7;
+  --bg-surface: #ffffff;
+  --bg-subtle: rgba(0, 0, 0, 0.035);
+  --bg-header: rgba(245, 245, 247, 0.72);
+  --bg-glass: rgba(255, 255, 255, 0.72);
+  --glass-bg-card: rgba(255, 255, 255, 0.66);
+  --border-card: rgba(0, 0, 0, 0.075);
+  --border-strong: rgba(0, 0, 0, 0.14);
+  --rim-top: rgba(255, 255, 255, 0.95);
+  --text-primary: #1d1d1f;
+  --text-secondary: #424245;
+  --text-muted: #6e6e73;
+  --brand: #059669;
+  --on-brand: #ffffff;
+  --brand-glow: rgba(5, 150, 105, 0.25);
+  --brand-soft: rgba(5, 150, 105, 0.10);
+  --accent-blue: #0071e3;
+  --accent-blue-soft: rgba(0, 113, 227, 0.10);
+  --accent-coral: #e11d48;
+  --on-coral: #ffffff;
+  --accent-coral-soft: rgba(225, 29, 72, 0.10);
+  --accent-amber: #b45309;
+  --accent-amber-soft: rgba(180, 83, 9, 0.10);
+  --accent-violet: #6d28d9;
+  --accent-violet-soft: rgba(109, 40, 217, 0.10);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 24px 60px -30px rgba(0, 0, 0, 0.14);
+  --shadow-dock: 0 12px 36px rgba(0, 0, 0, 0.14), 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+  --grid-line: rgba(0, 0, 0, 0.06);
+  --axis-label: #6e6e73;
+  --tooltip-bg: rgba(255, 255, 255, 0.94);
+  --tooltip-border: rgba(0, 0, 0, 0.10);
+  --tooltip-text: #1d1d1f;
+  --mood-a: rgba(16, 185, 129, 0.16);
+  --mood-b: rgba(56, 189, 248, 0.12);
+  --mood-c: rgba(250, 204, 21, 0.07);
+  --sheen: rgba(255, 255, 255, 0.45);
+  --grain-opacity: 0.018;
+}
+
+/* Apple Liquid Glass + Twilight Gallery Obsidian (Default) */
+html.dark {
+  --bg-page: #05070b;
+  --bg-surface: #0b0f17;
+  --bg-subtle: rgba(255, 255, 255, 0.042);
+  --bg-header: rgba(5, 7, 11, 0.56);
+  --bg-glass: rgba(255, 255, 255, 0.036);
+  --glass-bg-card: rgba(255, 255, 255, 0.034);
+  --border-card: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --rim-top: rgba(255, 255, 255, 0.22);
+  --text-primary: #f5f5f7;
+  --text-secondary: rgba(245, 245, 247, 0.78);
+  --text-muted: rgba(245, 245, 247, 0.52);
+  --brand: #34d399;
+  --on-brand: #05070b;
+  --brand-glow: rgba(52, 211, 153, 0.36);
+  --brand-soft: rgba(52, 211, 153, 0.14);
+  --accent-blue: #64d2ff;
+  --accent-blue-soft: rgba(100, 210, 255, 0.13);
+  --accent-coral: #ff6b81;
+  --on-coral: #140207;
+  --accent-coral-soft: rgba(255, 107, 129, 0.14);
+  --accent-amber: #ffd166;
+  --accent-amber-soft: rgba(255, 209, 102, 0.14);
+  --accent-violet: #bf94ff;
+  --accent-violet-soft: rgba(191, 148, 255, 0.14);
+  --shadow-card:
+    0 1px 0 0 rgba(255, 255, 255, 0.12) inset,
+    0 -1px 0 0 rgba(255, 255, 255, 0.02) inset,
+    0 32px 80px -28px rgba(0, 0, 0, 0.85);
+  --shadow-dock: 0 12px 40px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.12) inset;
+  --grid-line: rgba(255, 255, 255, 0.055);
+  --axis-label: rgba(245, 245, 247, 0.48);
+  --tooltip-bg: rgba(11, 15, 23, 0.88);
+  --tooltip-border: rgba(255, 255, 255, 0.16);
+  --tooltip-text: #f5f5f7;
+  --mood-a: rgba(16, 185, 129, 0.34);
+  --mood-b: rgba(45, 212, 191, 0.22);
+  --mood-c: rgba(14, 165, 233, 0.14);
+  --sheen: rgba(255, 255, 255, 0.085);
+  --grain-opacity: 0.032;
+  color-scheme: dark;
+}
+
+/* Whole-Room James Turrell Mood Skies (full-bleed atmospheric breathing light) */
+[data-mood="calm"] {
+  --mood-a: rgba(16, 185, 129, 0.46);
+  --mood-b: rgba(45, 212, 191, 0.30);
+  --mood-c: rgba(14, 165, 233, 0.20);
+}
+[data-mood="breezy"] {
+  --mood-a: rgba(56, 189, 248, 0.36);
+  --mood-b: rgba(99, 102, 241, 0.24);
+  --mood-c: rgba(45, 212, 191, 0.15);
+}
+[data-mood="waves"] {
+  --mood-a: rgba(99, 102, 241, 0.38);
+  --mood-b: rgba(56, 189, 248, 0.22);
+  --mood-c: rgba(244, 114, 182, 0.14);
+}
+[data-mood="choppy"] {
+  --mood-a: rgba(168, 85, 247, 0.48);
+  --mood-b: rgba(244, 63, 94, 0.36);
+  --mood-c: rgba(251, 146, 60, 0.20);
+}
+[data-mood="stormy"] {
+  --mood-a: rgba(244, 63, 94, 0.44);
+  --mood-b: rgba(192, 132, 252, 0.26);
+  --mood-c: rgba(251, 146, 60, 0.20);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 0.16s ease, color 0.14s ease;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Full-bleed drifting atmospheric light stage (Apple Weather twilight spirit) */
+.aurora-canvas {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+@keyframes skyDriftA {
+  0%, 100% { transform: translate3d(-4%, -2%, 0) scale(1); }
+  50% { transform: translate3d(6%, 4%, 0) scale(1.08); }
+}
+
+@keyframes skyDriftB {
+  0%, 100% { transform: translate3d(4%, 0%, 0) scale(1.04); }
+  50% { transform: translate3d(-5%, -4%, 0) scale(0.98); }
+}
+
+.sky-stage-bloom-a,
+.sky-stage-bloom-b {
+  position: fixed;
+  pointer-events: none;
+  z-index: -2;
+  border-radius: 9999px;
+  filter: blur(84px);
+  transition: background 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sky-stage-bloom-a {
+  width: 68vw;
+  height: 58vh;
+  top: -22vh;
+  left: -14vw;
+  background: radial-gradient(circle, var(--mood-a) 0%, transparent 72%);
+  animation: skyDriftA 22s ease-in-out infinite;
+}
+
+.sky-stage-bloom-b {
+  width: 58vw;
+  height: 56vh;
+  top: -8vh;
+  right: -16vw;
+  background: radial-gradient(circle, var(--mood-b) 0%, var(--mood-c) 45%, transparent 76%);
+  animation: skyDriftB 26s ease-in-out infinite;
+}
+
+/* Tactile fine film grain */
+.aurora-canvas::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* True Apple Liquid Glass Surface */
+.card {
+  background: var(--glass-bg-card);
+  backdrop-filter: blur(36px) saturate(165%);
+  -webkit-backdrop-filter: blur(36px) saturate(165%);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Cursor-reactive specular liquid-glass sheen */
+.liquid-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 15%),
+    var(--sheen),
+    transparent 62%
+  );
+}
+
+.liquid-card:hover::after {
+  opacity: 1;
+}
+
+.card-subtle {
+  background: rgba(255, 255, 255, 0.032);
+  border: 1px solid var(--border-card);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+:root:not(.dark) .card-subtle {
+  background: rgba(0, 0, 0, 0.028);
+}
+
+.hairline-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--border-strong) 50%, transparent 100%);
+}
+
+/* Luminous hero numeral sheen */
+.hero-numeral-sheen {
+  background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.78) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root:not(.dark) .hero-numeral-sheen {
+  background: linear-gradient(180deg, #1d1d1f 0%, #3a3a3f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Quiet Apple-style entrance motion */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes gentlePulse {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.75; transform: scale(1.03); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.prism-pulse {
+  animation: gentlePulse 10s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-stage-bloom-a,
+  .sky-stage-bloom-b,
+  .prism-pulse,
+  .animate-fade-up {
+    animation: none !important;
+  }
+}
+
+/* Sleek Apple-grade sliders */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--border-strong);
+  height: 3.5px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* Crisp 1-page printable PDF Risk Report Card (forces light paper colors even from Dark Mode) */
+@media print {
+  :root,
+  html.dark {
+    --bg-page: #ffffff !important;
+    --bg-surface: #ffffff !important;
+    --bg-subtle: #f4f4f5 !important;
+    --glass-bg-card: #ffffff !important;
+    --border-card: #d4d4d8 !important;
+    --border-strong: #a1a1aa !important;
+    --text-primary: #0f172a !important;
+    --text-secondary: #334155 !important;
+    --text-muted: #64748b !important;
+    --brand: #047857 !important;
+    --accent-coral: #be123c !important;
+    --accent-amber: #b45309 !important;
+    --accent-blue: #0369a1 !important;
+    --shadow-card: none !important;
+    color-scheme: light !important;
+  }
+  header,
+  footer,
+  .no-print,
+  .sky-stage-bloom-a,
+  .sky-stage-bloom-b {
+    display: none !important;
+  }
+  .aurora-canvas::after {
+    display: none !important;
+  }
+  body,
+  html {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+  }
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  .card,
+  .card-subtle {
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: 1px solid #d4d4d8 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    break-inside: avoid;
+  }
+  .liquid-card::after {
+    display: none !important;
+  }
+  .hero-numeral-sheen {
+    background: none !important;
+    -webkit-text-fill-color: #0f172a !important;
+    color: #0f172a !important;
+  }
+}

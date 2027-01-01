@@ -1,0 +1,19 @@
+# TailLens
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+/dist/
+/build/
+.env
+.env.*
+
+# Frontend dependencies (keep prebuilt frontend/dist/ tracked for zero-Node judge launch!)
+frontend/node_modules/
+frontend/.vite/
+!frontend/dist/
+!frontend/dist/**

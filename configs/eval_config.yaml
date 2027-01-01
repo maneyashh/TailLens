@@ -1,0 +1,238 @@
+# TailLens v3 Pre-Registered Evaluation Configuration
+# Expanded with full US equity sector ETFs + credit/duration bond spectrum
+# and portfolio-specific beta / idiosyncratic-risk features (banking vs. AI fix).
+
+seed: 20261231
+
+data:
+  start_date: "2007-04-11"   # Common date across core ETFs (HYG inception)
+  end_date: "2026-12-31"
+  core_tickers:
+    # Broad Market
+    - SPY   # US Large-Cap Market (S&P 500)
+    - QQQ   # US Nasdaq-100 Growth
+    - IWM   # US Small-Cap
+    - EFA   # International Developed
+    - EEM   # Emerging Markets
+    # Equity Sectors / Industries
+    - XLF   # Banks & Financials
+    - XLK   # Technology & Software
+    - SMH   # Semiconductors & AI Hardware
+    - XLV   # Healthcare & Pharma
+    - XLE   # Energy & Oil/Gas
+    - XLP   # Consumer Staples (Essentials)
+    - XLU   # Utilities & Power
+    - XLI   # Industrials
+    - VNQ   # Real Estate (REITs)
+    # Bond Spectrum (Duration & Credit Quality)
+    - SHY   # Cash-Like Short Treasuries (1-3Y)
+    - IEF   # Mid-Term Govt Bonds (7-10Y)
+    - TLT   # Long-Term Govt Bonds (20+Y)
+    - TIP   # Inflation-Protected Bonds
+    - LQD   # Investment-Grade Corporate Bonds
+    - HYG   # High-Yield Corporate Bonds
+    # Real Assets
+    - GLD   # Gold
+    - DBC   # Broad Commodities
+  optional_tickers:
+    - BTC-USD  # Available from 2014-09; never backfilled before inception
+  context_tickers:
+    - "^VIX"   # CBOE Volatility Index (implied vol)
+    - "^TNX"   # 10-Year US Treasury Yield (%)
+
+# Benchmark subset for the 11-ETF Absorption Ratio & headline Equal-Weight comparison
+absorption_tickers: [SPY, QQQ, IWM, EFA, EEM, TLT, IEF, HYG, SHY, GLD, DBC]
+
+splits:
+  warmup_end: "2014-12-31"
+  validation_start: "2015-01-01"
+  validation_end: "2023-12-31"
+  holdout_start: "2024-01-01"
+
+targets:
+  alphas: [0.05, 0.025, 0.01]     # 95%, FRTB 97.5% ES standard, and Basel legacy 99% VaR
+  primary_horizon: 1
+  secondary_horizon: 5
+
+# FRTB-inspired indicative liquidity horizons (trading days to exit calmly in stress)
+liquidity_horizons:
+  SPY: 10
+  QQQ: 10
+  IWM: 20
+  EFA: 10
+  EEM: 20
+  XLF: 20
+  XLK: 20
+  SMH: 20
+  XLV: 20
+  XLE: 20
+  XLP: 20
+  XLU: 20
+  XLI: 20
+  VNQ: 40
+  SHY: 10
+  IEF: 10
+  TLT: 10
+  TIP: 20
+  LQD: 40
+  HYG: 60
+  GLD: 10
+  DBC: 40
+  BTC-USD: 20
+
+baselines:
+  normal_window: 250
+  hs_window: 250
+  ewma_lambda: 0.94
+  garch_window: 1000
+  garch_refit_every: 21
+
+har_ml:
+  refit_every: 63
+  min_train_days: 750
+  max_train_days: 2000
+  n_estimators: 90
+  learning_rate: 0.04
+  max_depth: 3
+  num_leaves: 7
+  min_child_samples: 80
+  subsample: 0.8
+  colsample_bytree: 0.75
+  reg_alpha: 1.0
+  reg_lambda: 10.0
+  residual_window: 500
+  aci_gamma_01: 0.008
+  aci_gamma_05: 0.025
+
+regimes:
+  abs_ratio_window: 250
+  abs_ratio_n_components: 2
+  gmm_states: 3
+
+asset_catalog:
+  SPY: { name: "US S&P 500", simple: "US Big Companies", sector: "Broad Market", kind: "Stock ETF" }
+  QQQ: { name: "Nasdaq-100", simple: "Top Growth & Tech", sector: "Tech & AI", kind: "Stock ETF" }
+  IWM: { name: "Russell 2000", simple: "US Small Companies", sector: "Broad Market", kind: "Stock ETF" }
+  EFA: { name: "Developed ex-US", simple: "Europe & Japan Stocks", sector: "Global", kind: "Stock ETF" }
+  EEM: { name: "Emerging Markets", simple: "Developing Countries", sector: "Global", kind: "Stock ETF" }
+  XLF: { name: "Financials", simple: "Banks & Finance", sector: "Banking", kind: "Sector ETF" }
+  XLK: { name: "Technology", simple: "Software & Tech", sector: "Tech & AI", kind: "Sector ETF" }
+  SMH: { name: "Semiconductors", simple: "AI Chips & Hardware", sector: "Tech & AI", kind: "Sector ETF" }
+  XLV: { name: "Healthcare", simple: "Pharma & Hospitals", sector: "Healthcare", kind: "Sector ETF" }
+  XLE: { name: "Energy", simple: "Oil, Gas & Energy", sector: "Energy", kind: "Sector ETF" }
+  XLP: { name: "Consumer Staples", simple: "Everyday Essentials", sector: "Defensive", kind: "Sector ETF" }
+  XLU: { name: "Utilities", simple: "Power & Water", sector: "Defensive", kind: "Sector ETF" }
+  XLI: { name: "Industrials", simple: "Factories & Transport", sector: "Industrials", kind: "Sector ETF" }
+  VNQ: { name: "Real Estate", simple: "Property (REITs)", sector: "Real Estate", kind: "Sector ETF" }
+  SHY: { name: "1-3Y Treasury", simple: "Cash-Like Short Bonds", sector: "Safe Bonds", kind: "Bond ETF" }
+  IEF: { name: "7-10Y Treasury", simple: "Mid Govt Bonds", sector: "Safe Bonds", kind: "Bond ETF" }
+  TLT: { name: "20+Y Treasury", simple: "Long Govt Bonds", sector: "Long Bonds", kind: "Bond ETF" }
+  TIP: { name: "TIPS", simple: "Inflation-Protected Bonds", sector: "Safe Bonds", kind: "Bond ETF" }
+  LQD: { name: "IG Corporate", simple: "Safe Company Bonds", sector: "Corporate Bonds", kind: "Bond ETF" }
+  HYG: { name: "High-Yield", simple: "Riskier Company Bonds", sector: "Corporate Bonds", kind: "Bond ETF" }
+  GLD: { name: "Gold", simple: "Gold", sector: "Gold & Commodities", kind: "Commodity ETF" }
+  DBC: { name: "Commodities", simple: "Raw Materials", sector: "Gold & Commodities", kind: "Commodity ETF" }
+  BTC-USD: { name: "Bitcoin (2014+)", simple: "Bitcoin (Crypto)", sector: "Crypto", kind: "Crypto" }
+
+portfolios:
+  classic_60_40:
+    label: "Classic 60/40"
+    short_label: "Classic 60/40"
+    description: "Traditional mix of broad US stocks and long government bonds."
+    weights: { SPY: 0.60, TLT: 0.40 }
+  banking_bonds:
+    label: "Banking & Bonds"
+    short_label: "Banks + Bonds"
+    description: "Heavy in banks and safe company bonds — behaved completely differently from AI/Tech in 2023."
+    weights: { XLF: 0.50, LQD: 0.30, SHY: 0.20 }
+  ai_tech_heavy:
+    label: "AI & Tech Heavy"
+    short_label: "AI & Tech"
+    description: "Concentrated in AI chips, software, and Nasdaq growth stocks."
+    weights: { SMH: 0.35, XLK: 0.35, QQQ: 0.20, SHY: 0.10 }
+  student_tech:
+    label: "Growth Starter"
+    short_label: "Growth Starter"
+    description: "Growth-tilted equity portfolio common among young beginners."
+    weights: { QQQ: 0.45, SPY: 0.25, IWM: 0.15, EEM: 0.10, SHY: 0.05 }
+  all_weather:
+    label: "Balanced All-Weather"
+    short_label: "Balanced Mix"
+    description: "Spreads exposure across stocks, bonds, inflation protection, gold, and cash-like bills."
+    weights: { SPY: 0.30, TLT: 0.20, IEF: 0.15, TIP: 0.10, GLD: 0.10, DBC: 0.05, SHY: 0.10 }
+  high_yield_income:
+    label: "Corporate Credit Mix"
+    short_label: "Company Bonds"
+    description: "Income-focused bond mix showing how riskier company bonds can drop alongside stocks."
+    weights: { HYG: 0.35, LQD: 0.25, IEF: 0.20, XLP: 0.10, SHY: 0.10 }
+  equal_weight_11:
+    label: "Equal-Weight Multi-Asset"
+    short_label: "Equal-Weight"
+    description: "Equal slice across 11 major asset classes (reference benchmark)."
+    weights:
+      SPY: 0.090909
+      QQQ: 0.090909
+      IWM: 0.090909
+      EFA: 0.090909
+      EEM: 0.090909
+      TLT: 0.090909
+      IEF: 0.090909
+      HYG: 0.090909
+      SHY: 0.090909
+      GLD: 0.090909
+      DBC: 0.090909
+
+crisis_episodes:
+  - id: "gfc_2008"
+    label: "2008 Banking Crash"
+    sector_tag: "Banks & Credit Hit Hardest"
+    start: "2008-09-01"
+    end: "2009-03-31"
+    note: "Banks and credit crashed sharply, while safe government bonds acted as a shock absorber."
+  - id: "oil_crash_2014"
+    label: "2014–16 Oil Crash"
+    sector_tag: "Energy Hit Hardest"
+    start: "2014-07-01"
+    end: "2016-02-11"
+    note: "Collapsing oil prices hammered energy stocks while tech, healthcare, and banks held up far better."
+  - id: "volmageddon_2018"
+    label: "2018 Volatility Spike"
+    sector_tag: "Broad Equity Pullback"
+    start: "2018-01-29"
+    end: "2018-12-24"
+    note: "Sudden jump in market fear after an unusually calm 2017 caught slow risk models off guard."
+  - id: "covid_2020"
+    label: "2020 Pandemic Shock"
+    sector_tag: "Everything Fell Briefly"
+    start: "2020-02-19"
+    end: "2020-04-30"
+    note: "Fastest 30%+ drop in modern history — a brief dash-for-cash hit stocks, gold, and even bonds."
+  - id: "inflation_2022"
+    label: "2022 Inflation & Rate Shock"
+    sector_tag: "Tech & Long Bonds Together"
+    start: "2022-01-03"
+    end: "2022-10-31"
+    note: "Rising interest rates hit BOTH tech/AI and long-term bonds at once, while energy surged."
+  - id: "bank_stress_2023"
+    label: "2023 Bank Panic"
+    sector_tag: "Banks Down · AI/Tech Up!"
+    start: "2023-03-01"
+    end: "2023-05-31"
+    note: "Silicon Valley Bank's collapse rattled banking stocks sharply — while AI & semiconductor stocks rallied."
+  - id: "yen_unwind_2024"
+    label: "Aug 2024 Yen Shock"
+    sector_tag: "Fastest Vol Spike Since 2020"
+    start: "2024-07-16"
+    end: "2024-08-09"
+    note: "Unexpected Bank of Japan rate hike triggered a global carry-trade unwind, briefly pushing VIX to ~65."
+  - id: "tariff_vol_2025"
+    label: "2025 Policy Vol Spike"
+    sector_tag: "Locked Holdout Episode"
+    start: "2025-02-19"
+    end: "2025-05-15"
+    note: "Sharp policy-driven swing inside the locked 2024–2026 out-of-sample holdout window."
+
+synthetic_dgps:
+  n_days: 3000
+  warmup_days: 500
+  seed: 20261231

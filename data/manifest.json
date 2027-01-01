@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "fetched_at_utc": "2026-12-31T16:43:07.266016+00:00",
+  "source": "Yahoo Finance via yfinance (auto_adjust=True daily close)",
+  "license_note": "Public market price data fetched for non-commercial educational research only. Verify licensing before commercial redistribution.",
+  "date_range": {
+    "start": "2007-04-11",
+    "end": "2026-12-30",
+    "trading_days": 4963
+  },
+  "core_tickers": [
+    "SPY",
+    "QQQ",
+    "IWM",
+    "EFA",
+    "EEM",
+    "XLF",
+    "XLK",
+    "SMH",
+    "XLV",
+    "XLE",
+    "XLP",
+    "XLU",
+    "XLI",
+    "VNQ",
+    "SHY",
+    "IEF",
+    "TLT",
+    "TIP",
+    "LQD",
+    "HYG",
+    "GLD",
+    "DBC"
+  ],
+  "core_raw_first_valid": {
+    "SPY": "2007-04-11",
+    "QQQ": "2007-04-11",
+    "IWM": "2007-04-11",
+    "EFA": "2007-04-11",
+    "EEM": "2007-04-11",
+    "XLF": "2007-04-11",
+    "XLK": "2007-04-11",
+    "SMH": "2007-04-11",
+    "XLV": "2007-04-11",
+    "XLE": "2007-04-11",
+    "XLP": "2007-04-11",
+    "XLU": "2007-04-11",
+    "XLI": "2007-04-11",
+    "VNQ": "2007-04-11",
+    "SHY": "2007-04-11",
+    "IEF": "2007-04-11",
+    "TLT": "2007-04-11",
+    "TIP": "2007-04-11",
+    "LQD": "2007-04-11",
+    "HYG": "2007-04-11",
+    "GLD": "2007-04-11",
+    "DBC": "2007-04-11"
+  },
+  "context_tickers": [
+    "^VIX",
+    "^TNX"
+  ],
+  "optional_tickers": {
+    "BTC-USD": {
+      "first_valid_date": "2014-09-17",
+      "non_null_days": 3090
+    }
+  },
+  "files": {
+    "prices_core.csv": {
+      "sha256": "4a2e4c586df652699a3a373739ced394c690e967369d63a87c74c5b2c003fcb8",
+      "rows": 4963,
+      "bytes": 1170168
+    },
+    "context.csv": {
+      "sha256": "11aa3f8af4c603322f0efaf22b3a83d4d664f0e268f5e5426bbab2a80107b32d",
+      "rows": 4963,
+      "bytes": 153810
+    },
+    "prices_optional.csv": {
+      "sha256": "424d2c7c8ec99599d1646abd80109c26def7da58d196c467f113713356c05aa3",
+      "rows": 4963,
+      "bytes": 99804
+    }
+  }
+}
